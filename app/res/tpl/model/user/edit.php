@@ -11,6 +11,7 @@
 <?php
 $_teams = $record->sharedTeam;
 $_roles = $record->sharedRole;
+$_startpages = $record->getStartpages();
 ?>
 <!-- edit user form -->
 <div>
@@ -113,7 +114,7 @@ $_roles = $record->sharedRole;
         <select
             id="user-startpage"
             name="dialog[startpage]">
-            <?php foreach (R::findAll('domain') as $_id => $_domain) : ?>
+            <?php foreach ($_startpages as $_id => $_domain) : ?>
             <option
                 value="<?php echo $_domain->url ?>"
                 <?php echo ($record->startpage == $_domain->url) ? 'selected="selected"' : '' ?>><?php echo $_domain->i18n(Flight::get('language'))->name ?></option>

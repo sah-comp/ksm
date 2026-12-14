@@ -308,12 +308,9 @@ p.secondary {
         font-size: small;
     }
 
-    /* using local fonts? make sure to read up on Paul Irish's
-    Bulletproof @font-face syntax: http://mky.be/font-face/bulletproof/ */
-    /* we like off-black for text */
     body,
     select,
-    input,
+    input:not([type="submit"]),
     textarea {
         color: #222;
     }

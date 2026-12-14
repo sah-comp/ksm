@@ -303,6 +303,18 @@ class Model_User extends Model
     }
 
     /**
+     * Returns an array with domains as possible startpages.
+     *
+     * @see app/res/tpl/model/user/edit.php
+     *
+     * @return array
+     */
+    public function getStartpages()
+    {
+        return R::findAll('domain', ' ORDER BY name ASC ');
+    }
+
+    /**
      * Lookup a searchterm and return the resultset as an array.
      *
      * @param string $searchtext
