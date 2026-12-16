@@ -380,6 +380,17 @@ Flight::route('POST (/[a-z]{2})/@type:[a-z]+/@id:[0-9]+/person/changed(/)', func
 });
 
 /**
+ * Display the techmech index page.
+ * 
+ * This is the main page for the techmech application. It shows a list of all appointments and allows to create new appointments.
+ */
+Flight::route('(/[a-z]{2})/techmech(/index)', function () {
+    $techmechController = new Controller_Techmech('/techmech', 'revision', null);
+    $techmechController->index();
+});
+
+
+/**
  * Display the servie index page.
  */
 Flight::route('(/[a-z]{2})/service(/index)', function () {
